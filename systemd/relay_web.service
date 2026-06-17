@@ -1,0 +1,15 @@
+[Unit]
+Description=Relay Web Interface
+After=network.target
+
+[Service]
+ExecStart=/opt/relay_web/venv/bin/python /opt/relay_web/relay_web.py
+WorkingDirectory=/opt/relay_web
+Restart=always
+RestartSec=5
+User=root
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
+
